@@ -1,0 +1,30 @@
+# Visual Studio / .NET
+bin/
+obj/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userprefs
+.vs/
+.vscode/
+*.nupkg
+packages/
+*.wixpdb
+*.cache
+*.log
+*.pdb
+*.zip
+*.msi
+
+# Rider
+/.idea/
+
+# NuGet
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# OS files
+Thumbs.db
+.DS_Store

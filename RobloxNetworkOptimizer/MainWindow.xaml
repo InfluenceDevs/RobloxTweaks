@@ -1,0 +1,31 @@
+﻿<Window x:Class="RobloxNetworkOptimizer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RobloxNetworkOptimizer"
+        mc:Ignorable="d"
+        Title="Roblox Network Optimizer"
+        Height="600"
+        Width="1000">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <ListBox x:Name="SidebarListBox"
+                 SelectionChanged="SidebarListBox_SelectionChanged">
+            <ListBoxItem Content="Overview / Status"/>
+            <ListBoxItem Content="Packet Handling"/>
+            <ListBoxItem Content="Replication Control"/>
+            <ListBoxItem Content="Prediction &amp; Smoothing"/>
+            <ListBoxItem Content="Lag Spike Protection"/>
+            <ListBoxItem Content="Advanced / Unsafe"/>
+            <ListBoxItem Content="About"/>
+        </ListBox>
+        <Frame x:Name="ContentFrame"
+               Grid.Column="1"
+               NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>
+

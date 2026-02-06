@@ -1,0 +1,62 @@
+<Page x:Class="RobloxNetworkOptimizer.Pages.OverviewPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:RobloxNetworkOptimizer.Pages"
+      mc:Ignorable="d"
+      d:DesignHeight="450"
+      d:DesignWidth="800"
+      Title="OverviewPage">
+    <ScrollViewer>
+        <StackPanel Margin="10">
+            <StackPanel x:Name="StatsPanel">
+                <TextBlock Text="Current Ping (ms)"
+                           FontWeight="Bold"/>
+                <TextBlock x:Name="PingText"
+                           Text="25"/>
+                <TextBlock Text="Ping Variance (jitter)"
+                           FontWeight="Bold"
+                           Margin="0,10,0,0"/>
+                <TextBlock x:Name="JitterText"
+                           Text="2 ms"/>
+                <TextBlock Text="Packet Loss %"
+                           FontWeight="Bold"
+                           Margin="0,10,0,0"/>
+                <TextBlock x:Name="PacketLossText"
+                           Text="0.1%"/>
+                <TextBlock Text="Replication Delay (approx)"
+                           FontWeight="Bold"
+                           Margin="0,10,0,0"/>
+                <TextBlock x:Name="ReplicationDelayText"
+                           Text="50 ms"/>
+                <TextBlock Text="Server Region (estimated)"
+                           FontWeight="Bold"
+                           Margin="0,10,0,0"/>
+                <TextBlock x:Name="ServerRegionText"
+                           Text="US East"/>
+                <TextBlock Text="Connection Type"
+                           FontWeight="Bold"
+                           Margin="0,10,0,0"/>
+                <TextBlock x:Name="ConnectionTypeText"
+                           Text="WiFi"/>
+                <Separator Margin="0,20"/>
+                <TextBlock Text="Toggles"
+                           FontWeight="Bold"
+                           FontSize="16"/>
+                <CheckBox x:Name="NetworkOptimizationsCheck"
+                          Content="Enable Network Optimizations"/>
+                <CheckBox x:Name="AggressiveModeCheck"
+                          Content="Aggressive Mode (⚠ warning label)"/>
+                <CheckBox x:Name="AutoAdjustCheck"
+                          Content="Auto-adjust Based on Ping"/>
+            </StackPanel>
+            <TextBlock x:Name="NoRobloxText"
+                       Text="Roblox is not running. Please start Roblox to view network stats."
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontSize="16"
+                       Visibility="Collapsed"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

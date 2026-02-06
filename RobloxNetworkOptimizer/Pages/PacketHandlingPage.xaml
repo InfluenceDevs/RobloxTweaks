@@ -1,0 +1,60 @@
+<Page x:Class="RobloxNetworkOptimizer.Pages.PacketHandlingPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:RobloxNetworkOptimizer.Pages"
+      mc:Ignorable="d"
+      d:DesignHeight="450"
+      d:DesignWidth="800"
+      Title="PacketHandlingPage">
+    <ScrollViewer>
+        <StackPanel Margin="10">
+            <TextBlock Text="Packet Send Rate"
+                    FontWeight="Bold"/>
+            <RadioButton x:Name="AutoSendRadio"
+                    Content="Auto"
+                    IsChecked="True"/>
+            <RadioButton x:Name="CappedSendRadio"
+                    Content="Capped"/>
+            <Slider x:Name="SendRateSlider"
+                    Minimum="30"
+                    Maximum="120"
+                    Value="60"
+                    IsEnabled="False"/>
+            <TextBlock Text="Packet Receive Buffer Size"
+                    FontWeight="Bold"
+                    Margin="0,10,0,0"/>
+            <ComboBox x:Name="ReceiveBufferCombo">
+                <ComboBoxItem Content="Small"/>
+                <ComboBoxItem Content="Medium"
+                        IsSelected="True"/>
+                <ComboBoxItem Content="Large"/>
+                <ComboBoxItem Content="Custom"/>
+            </ComboBox>
+            <TextBlock Text="Packet Coalescing"
+                    FontWeight="Bold"
+                    Margin="0,10,0,0"/>
+            <ComboBox x:Name="CoalescingCombo">
+                <ComboBoxItem Content="Off"/>
+                <ComboBoxItem Content="Light"/>
+                <ComboBoxItem Content="Aggressive"
+                        IsSelected="True"/>
+            </ComboBox>
+            <TextBlock Text="Prioritize Critical Packets"
+                    FontWeight="Bold"
+                    Margin="0,10,0,0"/>
+            <CheckBox x:Name="PlayerMovementCheck"
+                    Content="Player movement"/>
+            <CheckBox x:Name="CombatEventsCheck"
+                    Content="Combat events"/>
+            <CheckBox x:Name="CameraUpdatesCheck"
+                    Content="Camera updates"/>
+            <TextBlock Text="Packet Burst Limiter"
+                    FontWeight="Bold"
+                    Margin="0,10,0,0"/>
+            <CheckBox x:Name="BurstLimiterCheck"
+                    Content="Prevent sudden packet floods"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

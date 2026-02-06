@@ -1,0 +1,49 @@
+<Page x:Class="RobloxNetworkOptimizer.Pages.ReplicationControlPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:RobloxNetworkOptimizer.Pages"
+      mc:Ignorable="d"
+      d:DesignHeight="450"
+      d:DesignWidth="800"
+      Title="ReplicationControlPage">
+    <ScrollViewer>
+        <StackPanel Margin="10">
+            <TextBlock Text="Replication Throttle"
+                    FontWeight="Bold"/>
+            <ComboBox x:Name="ReplicationThrottleCombo">
+                <ComboBoxItem Content="Dynamic"
+                        IsSelected="True"/>
+                <ComboBoxItem Content="Fixed"/>
+            </ComboBox>
+            <Slider x:Name="ThrottleDelaySlider"
+                    Minimum="0"
+                    Maximum="100"
+                    Value="10"/>
+            <TextBlock Text="Remote Event Cooldown Smoothing"
+                    FontWeight="Bold"
+                    Margin="0,10,0,0"/>
+            <CheckBox x:Name="EventCooldownCheck"
+                    Content="Add micro-delays to reduce spikes"/>
+            <TextBlock Text="Instance Streaming Bias"
+                    FontWeight="Bold"
+                    Margin="0,10,0,0"/>
+            <ComboBox x:Name="StreamingBiasCombo">
+                <ComboBoxItem Content="Favor nearby objects"/>
+                <ComboBoxItem Content="Favor players"/>
+                <ComboBoxItem Content="Balanced"
+                        IsSelected="True"/>
+            </ComboBox>
+            <TextBlock Text="Character Replication Priority"
+                    FontWeight="Bold"
+                    Margin="0,10,0,0"/>
+            <ComboBox x:Name="CharacterPriorityCombo">
+                <ComboBoxItem Content="Self"/>
+                <ComboBoxItem Content="Nearest players"/>
+                <ComboBoxItem Content="Combat targets"
+                        IsSelected="True"/>
+            </ComboBox>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

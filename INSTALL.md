@@ -1,3 +1,113 @@
+# RobloxTweaks — Installation & Build Guide
+
+This repository contains two Windows WPF utilities: `RobloxFPSOptimizer` and `RobloxNetworkOptimizer`.
+
+## Quick summary
+
+- Target framework: `net10.0-windows` (check each `.csproj`).
+- Supported platforms: Windows 10/11 or later.
+- Recommended: install matching .NET SDK and Visual Studio for editing/packaging.
+
+## Prerequisites
+
+- .NET SDK that supports `net10.0-windows` — install from https://dotnet.microsoft.com.
+- (Optional) Visual Studio with ".NET desktop development" workload for debugging and packaging.
+- (Optional) WiX Toolset to build MSI installers (`*.wxs`).
+
+## Clone
+
+```powershell
+git clone https://github.com/InfluenceDevs/RobloxTweaks.git
+cd RobloxTweaks
+```
+
+## Build (local / command-line)
+
+Build both projects in Release configuration:
+
+```powershell
+dotnet build .\RobloxFPSOptimizer\RobloxFPSOptimizer.csproj -c Release
+dotnet build .\RobloxNetworkOptimizer\RobloxNetworkOptimizer.csproj -c Release
+```
+
+Publish self-contained release (optional):
+
+```powershell
+dotnet publish .\RobloxFPSOptimizer\RobloxFPSOptimizer.csproj -c Release -r win-x64 --self-contained false /p:PublishSingleFile=false
+dotnet publish .\RobloxNetworkOptimizer\RobloxNetworkOptimizer.csproj -c Release -r win-x64 --self-contained false /p:PublishSingleFile=false
+```
+
+Output locations:
+- `bin\Release\net10.0-windows\` (build)
+- `bin\Release\net10.0-windows\publish\` (publish)
+
+## Run (developer)
+
+Run with `dotnet run` during development:
+
+```powershell
+dotnet run --project .\RobloxFPSOptimizer\RobloxFPSOptimizer.csproj
+dotnet run --project .\RobloxNetworkOptimizer\RobloxNetworkOptimizer.csproj
+```
+
+Or run the produced executable from the `bin\Release\net10.0-windows` folder.
+
+## Installer (WiX)
+
+If you want an MSI installer, the repository includes `.wxs` sources. Install WiX and follow the tool's docs for your installed version.
+
+WiX v4 (example):
+
+```powershell
+# Example: build WiX project (adjust names/paths to match your files)
+wix build -o output\RobloxFPSOptimizer.msi RobloxFPSOptimizer.wxs
+```
+
+WiX v3 (example):
+
+```powershell
+# candle RobloxFPSOptimizer.wxs
+# light -out RobloxFPSOptimizer.msi RobloxFPSOptimizer.wixobj
+```
+
+## CI (GitHub Actions)
+
+This repository includes a basic GitHub Actions workflow that builds both projects on push and uploads build artifacts. See `.github/workflows/build.yml`.
+
+## Troubleshooting
+
+- Check installed SDKs:
+
+```powershell
+dotnet --list-sdks
+```
+
+- If the SDK for `net10.0-windows` is missing, install the appropriate preview or stable SDK from https://dotnet.microsoft.com.
+
+## Git / pushing changes
+
+- Recommended workflow:
+
+```powershell
+git checkout -b feature/your-change
+git add -A
+git commit -m "feat: describe change"
+git push origin feature/your-change
+```
+
+- To push the current repo to `origin/main` (first-time):
+
+```powershell
+git remote add origin https://github.com/InfluenceDevs/RobloxTweaks.git   # only if not set
+git branch -M main
+git push -u origin main
+```
+
+If push fails due to authentication, configure a Personal Access Token (PAT) or SSH key.
+
+---
+
+If you'd like, I can also create a release package and upload a prebuilt installer. Tell me which project to package first.
 # RobloxTweaks — Installation Guide
 
 This repository contains two Windows WPF utilities: `RobloxFPSOptimizer` and `RobloxNetworkOptimizer`.

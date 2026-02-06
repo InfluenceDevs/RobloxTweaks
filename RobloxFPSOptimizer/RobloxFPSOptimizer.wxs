@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+    <Package Name="Roblox FPS Optimizer" Manufacturer="Rloxx" Version="1.0.0" UpgradeCode="12345678-1234-1234-1234-123456789012">
+        <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+        <MediaTemplate />
+
+        <StandardDirectory Id="ProgramFilesFolder">
+            <Directory Id="INSTALLFOLDER" Name="Roblox FPS Optimizer" />
+        </StandardDirectory>
+
+        <StandardDirectory Id="ProgramMenuFolder">
+            <Directory Id="ApplicationProgramsFolder" Name="Roblox FPS Optimizer"/>
+        </StandardDirectory>
+
+        <Feature Id="ProductFeature" Title="RobloxFPSOptimizer" Level="1">
+            <ComponentGroupRef Id="ProductComponents" />
+        </Feature>
+    </Package>
+
+    <Fragment>
+        <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+            <Component Id="RobloxFPSOptimizer.exe" Guid="12345678-1234-1234-1234-123456789013">
+                <File Id="RobloxFPSOptimizer.exe" Source="bin\Release\net10.0-windows\win-x64\publish\RobloxFPSOptimizer.exe" KeyPath="yes" />
+            </Component>
+            <Component Id="RobloxFPSOptimizer.dll" Guid="12345678-1234-1234-1234-123456789014">
+                <File Id="RobloxFPSOptimizer.dll" Source="bin\Release\net10.0-windows\win-x64\publish\RobloxFPSOptimizer.dll" />
+            </Component>
+            <Component Id="AdonisUI.dll" Guid="12345678-1234-1234-1234-123456789015">
+                <File Id="AdonisUI.dll" Source="bin\Release\net10.0-windows\win-x64\publish\AdonisUI.dll" />
+            </Component>
+            <Component Id="System.Management.dll" Guid="12345678-1234-1234-1234-123456789016">
+                <File Id="System.Management.dll" Source="bin\Release\net10.0-windows\win-x64\publish\System.Management.dll" />
+            </Component>
+            <Component Id="Shortcut" Guid="12345678-1234-1234-1234-123456789017" Directory="ApplicationProgramsFolder">
+                <Shortcut Id="StartMenuShortcut" Name="Roblox FPS Optimizer" Description="Optimize FPS for Roblox gameplay" Target="[INSTALLFOLDER]RobloxFPSOptimizer.exe" />
+                <RegistryValue Root="HKCU" Key="Software\Rloxx\RobloxFPSOptimizer" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+            </Component>
+        </ComponentGroup>
+    </Fragment>
+</Wix>

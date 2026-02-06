@@ -1,0 +1,37 @@
+<Page x:Class="RobloxNetworkOptimizer.Pages.AdvancedUnsafePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:RobloxNetworkOptimizer.Pages"
+      mc:Ignorable="d"
+      d:DesignHeight="450"
+      d:DesignWidth="800"
+      Title="AdvancedUnsafePage">
+    <ScrollViewer>
+        <StackPanel Margin="10">
+            <TextBlock Text="⚠ Advanced / Unsafe Settings"
+                    FontWeight="Bold"
+                    Foreground="Red"/>
+            <TextBlock Text="Custom Send Interval (ms)"
+                    FontWeight="Bold"
+                    Margin="0,10,0,0"/>
+            <Slider x:Name="SendIntervalSlider"
+                    Minimum="10"
+                    Maximum="100"
+                    Value="20"/>
+            <CheckBox x:Name="DisableNonCriticalCheck"
+                    Content="Disable Non-critical Remotes"
+                    Margin="0,10,0,0"/>
+            <CheckBox x:Name="ForceAuthorityCheck"
+                    Content="Force Client Authority (visual only)"/>
+            <TextBlock Text="Manual Replication Queue Size"
+                    FontWeight="Bold"
+                    Margin="0,10,0,0"/>
+            <Slider x:Name="QueueSizeSlider"
+                    Minimum="10"
+                    Maximum="1000"
+                    Value="100"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
