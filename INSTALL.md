@@ -38,6 +38,7 @@ dotnet publish .\RobloxNetworkOptimizer\RobloxNetworkOptimizer.csproj -c Release
 ```
 
 Output locations:
+
 - `bin\Release\net10.0-windows\` (build)
 - `bin\Release\net10.0-windows\publish\` (publish)
 
@@ -108,6 +109,7 @@ If push fails due to authentication, configure a Personal Access Token (PAT) or 
 ---
 
 If you'd like, I can also create a release package and upload a prebuilt installer. Tell me which project to package first.
+
 # RobloxTweaks — Installation Guide
 
 This repository contains two Windows WPF utilities: `RobloxFPSOptimizer` and `RobloxNetworkOptimizer`.
